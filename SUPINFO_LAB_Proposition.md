@@ -83,8 +83,10 @@ Le projet repose intégralement sur des technologies open source, gratuites et l
 - **Wazuh / ELK** — SIEM pour la détection d'intrusion et la supervision sécurité
 - **Cowrie / T-Pot** — honeypots pour l'observation d'attaques réelles
 - **Gitea + Woodpecker CI** — forge Git et CI/CD self-hosted
+- **Forgejo** — Forge git + CI/CD self-host, fork de Gitea, alternative proposé à Gitea + Woodpecker
 - **BloodHound** — cartographie et analyse des chemins d'attaque Active Directory
-
+- **Authentik** — self-hosted, open source IdP
+- **Falco** — runtime security across hosts, containers, Kubernetes. Can be integrated with Wazuh
 ---
 
 ## Modèle communautaire et gouvernance
@@ -166,6 +168,7 @@ L'infrastructure réseau est un composant central du lab. Elle repose sur des so
 |---|---|
 | Gitea | https://docs.gitea.com |
 | Woodpecker CI | https://woodpecker-ci.org/docs |
+| Forgejo | https://forgejo.org/docs/latest/
 
 ### Réseau & Sécurité périmétrique
 | Outil | Documentation |
@@ -184,6 +187,8 @@ L'infrastructure réseau est un composant central du lab. Elle repose sur des so
 | BloodHound | https://bloodhound.readthedocs.io |
 | Lynis | https://cisofy.com/documentation/lynis |
 | OpenSCAP | https://www.open-scap.org/resources/documentation |
+| Authentik | https://docs.goauthentik.io/ |
+| Falco | https://falco.org/docs/ |
 
 ### Certifications (ressources officielles)
 | Certification | Lien |
