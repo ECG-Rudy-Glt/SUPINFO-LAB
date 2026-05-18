@@ -11,6 +11,7 @@ Mettre en place un **lab informatique collaboratif sur le campus de Tours**, des
 Beaucoup d'étudiants Supinfo n'ont pas les moyens d'acquérir des machines suffisamment puissantes pour suivre les cours qui demandent de la virtualisation, du réseau ou de la sécurité. Cela crée une inégalité directe dans les apprentissages, certains suivant les cours théoriquement sans jamais pouvoir pratiquer.
 
 Par ailleurs :
+
 - Certains étudiants n'ont pas d'alternance ou travaillent sur des sujets peu techniques pour leur mémoire de 5e année.
 - Les cours actuels manquent de mise en situation réelle sur l'architecture, le réseau et le fonctionnement bas niveau des systèmes.
 - Les professeurs n'ont pas d'environnement dédié pour faire des démonstrations live.
@@ -37,22 +38,23 @@ Ce lab répond à l'ensemble de ces problèmes en offrant une ressource partagé
 - **Capture et analyse de trafic réseau** : port SPAN sur le switch pour faire du Wireshark sur du trafic réel dans un environnement maîtrisé — idéal pour les cours réseau et sécurité.
 - **BGP et routage avancé** : simulation d'AS (systèmes autonomes) avec des VMs pour les cours réseau de 4e/5e année.
 - **Entraînement aux certifications** : environnement dédié pour préparer les certifications CKA (Kubernetes), LPIC (Linux) ou CompTIA Security+.
+- **Documentation centralisée (BookStack)** : wiki interne self-hosted pour documenter l'ensemble du lab, liée à Gitea.
 
 ---
 
 ## Modules concernés
 
-| Module | Apport du lab |
-|---|---|
-| Kubernetes | Cluster K3s dédié, mise en condition réelle |
-| Développement d'architecture Cloud | Environnement de déploiement sans coût cloud |
-| Développement Microservices | Infrastructure pour tester des architectures distribuées |
-| Observabilité | Stack monitoring/logging sur infra physique |
-| Infrastructure as Code | Terraform et Ansible sur des machines réelles |
-| Virtualisation | Proxmox pour les cours réseau et système |
-| Audit sécurité / Cybersécurité | Labs éphémères (Ludus), Active Directory, SIEM, Honeypot |
-| Réseau avancé | BGP, routage inter-VLAN, capture de trafic Wireshark |
-| Préparation certifications | CKA, LPIC, CompTIA Security+ |
+| Module                             | Apport du lab                                            |
+| ---------------------------------- | -------------------------------------------------------- |
+| Kubernetes                         | Cluster K3s dédié, mise en condition réelle              |
+| Développement d'architecture Cloud | Environnement de déploiement sans coût cloud             |
+| Développement Microservices        | Infrastructure pour tester des architectures distribuées |
+| Observabilité                      | Stack monitoring/logging sur infra physique              |
+| Infrastructure as Code             | Terraform et Ansible sur des machines réelles            |
+| Virtualisation                     | Proxmox pour les cours réseau et système                 |
+| Audit sécurité / Cybersécurité     | Labs éphémères (Ludus), Active Directory, SIEM, Honeypot |
+| Réseau avancé                      | BGP, routage inter-VLAN, capture de trafic Wireshark     |
+| Préparation certifications         | CKA, LPIC, CompTIA Security+                             |
 
 ---
 
@@ -85,8 +87,10 @@ Le projet repose intégralement sur des technologies open source, gratuites et l
 - **Gitea + Woodpecker CI** — forge Git et CI/CD self-hosted
 - **Forgejo** — Forge git + CI/CD self-host, fork de Gitea, alternative proposé à Gitea + Woodpecker
 - **BloodHound** — cartographie et analyse des chemins d'attaque Active Directory
-- **Authentik** — self-hosted, open source IdP
+- **Authentik** — self-hosted, open source IdP, SSO central pour tous les services du lab
+- **BookStack** — wiki interne self-hosted pour la documentation du lab (runbooks, guides par module, procédures d'administration)
 - **Falco** — runtime security across hosts, containers, Kubernetes. Can be integrated with Wazuh
+
 ---
 
 ## Modèle communautaire et gouvernance
@@ -112,11 +116,13 @@ Le lab est une ressource partagée et de confiance. Son bon fonctionnement repos
 ## Matériel
 
 ### Serveur de virtualisation
+
 - **Serveur d'occasion** (ex. Dell PowerEdge ou équivalent) — ~1 600 €
 - 256 Go de RAM
 - Permet de provisionner des machines virtuelles à la volée, segmenter les environnements par étudiant ou par cours
 
 ### Stockage
+
 - **NAS 4 baies** — ~500 €
 - Stockage centralisé pour les images, sauvegardes et snapshots
 
@@ -128,16 +134,17 @@ L'infrastructure réseau est un composant central du lab. Elle repose sur des so
 - **VLANs** — segmentation du réseau par usage : VLAN étudiant, VLAN administration, VLAN lab cyber isolé, VLAN professseur. Chaque environnement est cloisonné pour éviter les interférences et reproduire une architecture d'entreprise réelle.
 - **DNS interne** — résolution de noms pour les services du lab (via Unbound intégré à OPNsense ou Pi-hole), permettant d'accéder aux ressources par nom plutôt que par IP.
 - **Switch manageable** — support des VLANs 802.1Q, indispensable pour la segmentation réseau.
-- **Rack / baie de brassage + onduleur + câbles** *(à vérifier si Ionis en dispose déjà, ce qui réduirait le coût)*
+- **Rack / baie de brassage + onduleur + câbles** _(à vérifier si Ionis en dispose déjà, ce qui réduirait le coût)_
 
 ### Budget estimé
-| Élément | Coût estimé |
-|---|---|
-| Serveur (occasion) | ~1 600 € |
-| NAS 4 baies | ~500 € |
-| Switch + mini-PC/appliance | ~200 € |
-| Rack, onduleur, câbles | ~200 € *(potentiellement 0 si fourni)* |
-| **Total estimé** | **~2 500 €** |
+
+| Élément                    | Coût estimé                            |
+| -------------------------- | -------------------------------------- |
+| Serveur (occasion)         | ~1 600 €                               |
+| NAS 4 baies                | ~500 €                                 |
+| Switch + mini-PC/appliance | ~200 €                                 |
+| Rack, onduleur, câbles     | ~200 € _(potentiellement 0 si fourni)_ |
+| **Total estimé**           | **~2 500 €**                           |
 
 > Le matériel d'occasion est privilégié pour réduire les coûts tout en maintenant des performances suffisantes pour les usages visés.
 
@@ -146,56 +153,68 @@ L'infrastructure réseau est un composant central du lab. Elle repose sur des so
 ## Annexe — Documentation officielle
 
 ### Virtualisation & Infrastructure
-| Outil | Documentation |
-|---|---|
-| Proxmox VE | https://pve.proxmox.com/wiki/Main_Page |
-| Ludus | https://docs.ludus.cloud |
-| Packer | https://developer.hashicorp.com/packer/docs |
-| Terraform | https://developer.hashicorp.com/terraform/docs |
-| Ansible | https://docs.ansible.com |
+
+| Outil      | Documentation                                  |
+| ---------- | ---------------------------------------------- |
+| Proxmox VE | https://pve.proxmox.com/wiki/Main_Page         |
+| Ludus      | https://docs.ludus.cloud                       |
+| Packer     | https://developer.hashicorp.com/packer/docs    |
+| Terraform  | https://developer.hashicorp.com/terraform/docs |
+| Ansible    | https://docs.ansible.com                       |
 
 ### Kubernetes & Cloud natif
-| Outil | Documentation |
-|---|---|
-| K3s | https://docs.k3s.io |
-| ArgoCD | https://argo-cd.readthedocs.io |
-| Harbor | https://goharbor.io/docs |
-| Cosign | https://docs.sigstore.dev/cosign/overview |
-| Kyverno | https://kyverno.io/docs |
+
+| Outil   | Documentation                             |
+| ------- | ----------------------------------------- |
+| K3s     | https://docs.k3s.io                       |
+| ArgoCD  | https://argo-cd.readthedocs.io            |
+| Harbor  | https://goharbor.io/docs                  |
+| Cosign  | https://docs.sigstore.dev/cosign/overview |
+| Kyverno | https://kyverno.io/docs                   |
 
 ### CI/CD & Dev
-| Outil | Documentation |
-|---|---|
-| Gitea | https://docs.gitea.com |
-| Woodpecker CI | https://woodpecker-ci.org/docs |
-| Forgejo | https://forgejo.org/docs/latest/
+
+| Outil         | Documentation                    |
+| ------------- | -------------------------------- |
+| Gitea         | https://docs.gitea.com           |
+| Woodpecker CI | https://woodpecker-ci.org/docs   |
+| Forgejo       | https://forgejo.org/docs/latest/ |
+
+### Documentation interne
+
+| Outil     | Documentation                       |
+| --------- | ----------------------------------- |
+| BookStack | <https://www.bookstackapp.com/docs> |
 
 ### Réseau & Sécurité périmétrique
-| Outil | Documentation |
-|---|---|
-| OPNsense | https://docs.opnsense.org |
-| Tailscale | https://tailscale.com/kb |
+
+| Outil     | Documentation                  |
+| --------- | ------------------------------ |
+| OPNsense  | https://docs.opnsense.org      |
+| Tailscale | https://tailscale.com/kb       |
 | Wireshark | https://www.wireshark.org/docs |
 
 ### Sécurité & Audit
-| Outil | Documentation |
-|---|---|
-| Wazuh | https://documentation.wazuh.com |
-| ELK Stack | https://www.elastic.co/guide/index.html |
-| Cowrie | https://cowrie.readthedocs.io |
-| T-Pot | https://github.com/telekom-security/tpotce |
-| BloodHound | https://bloodhound.readthedocs.io |
-| Lynis | https://cisofy.com/documentation/lynis |
-| OpenSCAP | https://www.open-scap.org/resources/documentation |
-| Authentik | https://docs.goauthentik.io/ |
-| Falco | https://falco.org/docs/ |
+
+| Outil      | Documentation                                     |
+| ---------- | ------------------------------------------------- |
+| Wazuh      | https://documentation.wazuh.com                   |
+| ELK Stack  | https://www.elastic.co/guide/index.html           |
+| Cowrie     | https://cowrie.readthedocs.io                     |
+| T-Pot      | https://github.com/telekom-security/tpotce        |
+| BloodHound | https://bloodhound.readthedocs.io                 |
+| Lynis      | https://cisofy.com/documentation/lynis            |
+| OpenSCAP   | https://www.open-scap.org/resources/documentation |
+| Authentik  | https://docs.goauthentik.io/                      |
+| Falco      | https://falco.org/docs/                           |
 
 ### Certifications (ressources officielles)
-| Certification | Lien |
-|---|---|
+
+| Certification                            | Lien                                                                                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------- |
 | CKA (Certified Kubernetes Administrator) | https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka |
-| LPIC-1 / LPIC-2 | https://www.lpi.org/our-certifications/lpic-1-overview |
-| CompTIA Security+ | https://www.comptia.org/certifications/security |
+| LPIC-1 / LPIC-2                          | https://www.lpi.org/our-certifications/lpic-1-overview                                    |
+| CompTIA Security+                        | https://www.comptia.org/certifications/security                                           |
 
 ---
 
