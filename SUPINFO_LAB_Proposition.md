@@ -148,6 +148,14 @@ L'infrastructure réseau est un composant central du lab. Elle repose sur des so
 
 > Le matériel d'occasion est privilégié pour réduire les coûts tout en maintenant des performances suffisantes pour les usages visés.
 
+### Budget Annuel
+
+| Élément                                  | Coût estimé                                    |
+| ---------------------------------------- | ---------------------------------------------- |
+| Maintance (Disque Cassé, câbles, etc...) | ~ (Peut-être mettre un budget fix par an ? ) € |
+| Électricité                              | ~ ??? €                                        |
+| **Total estimé**                         | **~??? €**                                     |
+
 ---
 
 ## Annexe — Documentation officielle
