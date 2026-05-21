@@ -74,6 +74,7 @@ Des écoles comparables ont déjà franchi ce pas. **Epitech** dispose de labs p
 - **Capture et analyse de trafic réseau** : port SPAN sur le switch pour faire du Wireshark sur du trafic réel dans un environnement maîtrisé idéal pour les cours réseau et sécurité.
 - **BGP et routage avancé** : simulation d'AS (systèmes autonomes) avec des VMs pour les cours réseau de 4e/5e année.
 - **Entraînement aux certifications** : environnement dédié pour préparer les certifications CKA (Kubernetes), LPIC (Linux) ou CompTIA Security+.
+- **Documentation centralisée (BookStack)** : wiki interne self-hosted pour documenter l'ensemble du lab, liée à Gitea.
 
 ---
 
@@ -151,22 +152,26 @@ Honeypots, projets mémoires spécifiques. Ces usages seraient activés à la de
 
 Le projet reposerait intégralement sur des technologies open source, gratuites et largement utilisées en entreprise :
 
-- **Proxmox** hyperviseur pour la virtualisation
-- **K3s** distribution Kubernetes légère
-- **Terraform** Infrastructure as Code
-- **Ansible** automatisation de configuration
-- **Harbor** registry de conteneurs
-- **OPNsense** pare-feu/routeur avec gestion des VLANs, DNS, règles de filtrage
-- **tailscale** VPN mesh pour la communication interne entre les nœuds du lab (pas obligatoire)
-- **Packer** création d'images de machines
-- **ArgoCD** déploiement GitOps
-- **Cosign / Kyverno** sécurité et politiques d'admission dans Kubernetes
-- **Ludus** orchestration de labs cyber éphémères sur Proxmox (environnements AD, pentests, CTF)
-- **Lynis / OpenSCAP** audit et durcissement de systèmes Linux
-- **Wazuh / ELK** SIEM pour la détection d'intrusion et la supervision sécurité
-- **Cowrie / T-Pot** honeypots pour l'observation d'attaques réelles
-- **Gitea + Woodpecker CI** forge Git et CI/CD self-hosted
-- **BloodHound** cartographie et analyse des chemins d'attaque Active Directory
+- **Proxmox** — hyperviseur pour la virtualisation
+- **K3s** — distribution Kubernetes légère
+- **Terraform** — Infrastructure as Code
+- **Ansible** — automatisation de configuration
+- **Harbor** — registry de conteneurs
+- **OPNsense** — pare-feu/routeur avec gestion des VLANs, DNS, règles de filtrage
+- **Tailscale** — VPN mesh pour la communication interne entre les nœuds du lab (pas obligatoire)
+- **Packer** — création d'images de machines
+- **ArgoCD** — déploiement GitOps
+- **Cosign / Kyverno** — sécurité et politiques d'admission dans Kubernetes
+- **Ludus** — orchestration de labs cyber éphémères sur Proxmox (environnements AD, pentests, CTF)
+- **Lynis / OpenSCAP** — audit et durcissement de systèmes Linux
+- **Wazuh / ELK** — SIEM pour la détection d'intrusion et la supervision sécurité
+- **Cowrie / T-Pot** — honeypots pour l'observation d'attaques réelles
+- **Gitea + Woodpecker CI** — forge Git et CI/CD self-hosted
+- **Forgejo** — fork de Gitea, alternative proposée à Gitea + Woodpecker CI
+- **BloodHound** — cartographie et analyse des chemins d'attaque Active Directory
+- **Authentik** — IdP open source self-hosted, SSO central pour tous les services du lab
+- **BookStack** — wiki interne self-hosted pour la documentation du lab (runbooks, guides par module, procédures d'administration)
+- **Falco** — sécurité runtime sur les hôtes, conteneurs et Kubernetes, intégrable avec Wazuh
 
 ---
 
@@ -194,23 +199,23 @@ Le lab serait une ressource partagée et de confiance. Son bon fonctionnement re
 
 ### Serveur de virtualisation
 
-- **Serveur d'occasion** (ex. Dell PowerEdge ou équivalent) ~1 600 €
+- **Serveur d'occasion** (ex. Dell PowerEdge ou équivalent) — ~1 600 €
 - 256 Go de RAM
 - Permettrait de provisionner des machines virtuelles à la volée, segmenter les environnements par étudiant ou par cours
 
 ### Stockage
 
-- **NAS 4 baies** ~500 €
+- **NAS 4 baies** — ~500 €
 - Stockage centralisé pour les images, sauvegardes et snapshots
 
 ### Réseau et infrastructure physique
 
 L'infrastructure réseau est un composant central du lab. Elle reposerait sur des solutions open source professionnelles :
 
-- **OPNsense** (pare-feu / routeur) installé sur un mini-PC dédié (ex. Topton N150 ou appliance Protectli). Gérerait le filtrage, le NAT, les règles inter-VLAN et la sécurité périmétrique.
-- **VLANs** segmentation du réseau par usage : VLAN étudiant, VLAN administration, VLAN lab cyber isolé, VLAN professseur. Chaque environnement serait cloisonné pour éviter les interférences et reproduire une architecture d'entreprise réelle.
-- **DNS interne** résolution de noms pour les services du lab (via Unbound intégré à OPNsense ou Pi-hole), permettant d'accéder aux ressources par nom plutôt que par IP.
-- **Switch manageable** support des VLANs 802.1Q, indispensable pour la segmentation réseau.
+- **OPNsense** (pare-feu / routeur) — installé sur un mini-PC dédié (ex. Topton N150 ou appliance Protectli). Gérerait le filtrage, le NAT, les règles inter-VLAN et la sécurité périmétrique.
+- **VLANs** — segmentation du réseau par usage : VLAN étudiant, VLAN administration, VLAN lab cyber isolé, VLAN professseur. Chaque environnement serait cloisonné pour éviter les interférences et reproduire une architecture d'entreprise réelle.
+- **DNS interne** — résolution de noms pour les services du lab (via Unbound intégré à OPNsense ou Pi-hole), permettant d'accéder aux ressources par nom plutôt que par IP.
+- **Switch manageable** — support des VLANs 802.1Q, indispensable pour la segmentation réseau.
 - **Rack / baie de brassage + onduleur + câbles** _(à vérifier si Ionis en dispose déjà, ce qui réduirait le coût)_
 
 ### Budget estimé
@@ -224,6 +229,14 @@ L'infrastructure réseau est un composant central du lab. Elle reposerait sur de
 | **Total estimé**           | **~2 500 €**                           |
 
 > Nous pensons qu'une infrastructure reconditionnée ou d'occasion est la meilleure approche dans le contexte actuel. Au vu des prix du matériel informatique et de la RAM en ce moment, acheter du matériel neuf n'apporterait pas de valeur supplémentaire significative pour un usage académique. Un serveur reconditionné de génération récente offrirait des performances largement suffisantes, pour un coût deux à trois fois inférieur.
+
+### Budget Annuel
+
+| Élément                                  | Coût estimé                                    |
+| ---------------------------------------- | ---------------------------------------------- |
+| Maintance (Disque Cassé, câbles, etc...) | ~ (Peut-être mettre un budget fix par an ? ) € |
+| Électricité                              | ~ ??? €                                        |
+| **Total estimé**                         | **~??? €**                                     |
 
 ---
 
@@ -251,19 +264,25 @@ L'infrastructure réseau est un composant central du lab. Elle reposerait sur de
 
 ### CI/CD & Dev
 
-| Outil         | Documentation                  |
-| ------------- | ------------------------------ |
-| Gitea         | https://docs.gitea.com         |
-| Woodpecker CI | https://woodpecker-ci.org/docs |
+| Outil         | Documentation                    |
+| ------------- | -------------------------------- |
+| Gitea         | https://docs.gitea.com           |
+| Woodpecker CI | https://woodpecker-ci.org/docs   |
+| Forgejo       | https://forgejo.org/docs/latest/ |
+
+### Documentation interne
+
+| Outil     | Documentation                       |
+| --------- | ----------------------------------- |
+| BookStack | https://www.bookstackapp.com/docs   |
 
 ### Réseau & Sécurité périmétrique
 
-| Outil          | Documentation                  |
-| -------------- | ------------------------------ |
-| OPNsense       | https://docs.opnsense.org      |
-| tailscale      | https://ta                     |
-| ilscale.com/kb |
-| Wireshark      | https://www.wireshark.org/docs |
+| Outil     | Documentation                  |
+| --------- | ------------------------------ |
+| OPNsense  | https://docs.opnsense.org      |
+| Tailscale | https://tailscale.com/kb       |
+| Wireshark | https://www.wireshark.org/docs |
 
 ### Sécurité & Audit
 
@@ -276,6 +295,8 @@ L'infrastructure réseau est un composant central du lab. Elle reposerait sur de
 | BloodHound | https://bloodhound.readthedocs.io                 |
 | Lynis      | https://cisofy.com/documentation/lynis            |
 | OpenSCAP   | https://www.open-scap.org/resources/documentation |
+| Authentik  | https://docs.goauthentik.io/                      |
+| Falco      | https://falco.org/docs/                           |
 
 ### Certifications (ressources officielles)
 
